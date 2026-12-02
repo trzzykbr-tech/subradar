@@ -55,23 +55,7 @@ button:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
 <p style="margin: 0">If you found us, you were meant to.</p>
 <p style="margin: 0; color: #B3AB97">Search mode. Lock on to a contact.</p>
 </div>
-<div id="sr-sent" role="status" hidden style="border-top: 1px solid #3A352C; padding-top: var(--sp-4); font-size: 13px; letter-spacing: var(--ls-label); text-align: center">PING RECEIVED. EXPECT A RETURN.</div>
-<form id="sr-form" novalidate style="display: flex; flex-direction: column; gap: var(--sp-3); border-top: 1px solid #3A352C; padding-top: var(--sp-4)">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<label for="sr-name" style="font-size: 11px; letter-spacing: 0.3em; color: #B3AB97">NAME</label>
-<input id="sr-name" name="name" type="text" required="" autocomplete="name" style="background: transparent; border: none; border-bottom: 1px solid #3A352C; color: #F3E9C6; font-family: inherit; font-size: 16px; padding: 10px 0; min-height: 44px; box-sizing: border-box">
-</div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<label for="sr-email" style="font-size: 11px; letter-spacing: 0.3em; color: #B3AB97">EMAIL</label>
-<input id="sr-email" name="email" type="email" required="" autocomplete="email" style="background: transparent; border: none; border-bottom: 1px solid #3A352C; color: #F3E9C6; font-family: inherit; font-size: 16px; padding: 10px 0; min-height: 44px; box-sizing: border-box">
-</div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<label for="sr-message" style="font-size: 11px; letter-spacing: 0.3em; color: #B3AB97">MESSAGE</label>
-<textarea id="sr-message" name="message" rows="3" placeholder="Date, city, room" style="background: transparent; border: none; border-bottom: 1px solid #3A352C; color: #F3E9C6; font-family: inherit; font-size: 16px; padding: 10px 0; resize: vertical; box-sizing: border-box"></textarea>
-</div>
-<button type="submit" style="align-self: center; margin-top: var(--sp-1); min-height: 44px; padding: 0 var(--sp-3); background: transparent; color: #F3E9C6; border: 1px solid #F3E9C6; font-family: inherit; font-size: 12px; letter-spacing: var(--ls-label); cursor: pointer">SEND PING</button>
-</form>
-<p id="sr-fallback" hidden style="margin: 0; border-top: 1px solid #3A352C; padding-top: var(--sp-4); font-size: 13px; letter-spacing: var(--ls-label); text-align: center"><a href="mailto:booking@subradar-agency.com" style="text-decoration: none">PING BOOKING@SUBRADAR-AGENCY.COM</a></p>
+<p style="margin: 0; border-top: 1px solid #3A352C; padding-top: var(--sp-4); font-size: 13px; letter-spacing: var(--ls-label); text-align: center"><a href="mailto:booking@subradar-agency.com" style="text-decoration: none">PING BOOKING@SUBRADAR-AGENCY.COM</a></p>
 </section>
 </main>
 <footer style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--sp-2); width: 100%; max-width: 1040px; margin: 0 auto; box-sizing: border-box; padding: var(--sp-2) var(--sp-3); font-size: 11px; letter-spacing: var(--ls-label); color: #B3AB97">
@@ -80,35 +64,5 @@ button:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
 <div style="display: inline-flex; align-items: center; min-height: 44px">BELOW THE SURFACE</div>
 </footer>
 </div>
-<script>
-// Where booking pings are sent. Leave empty to hide the form and show the booking address instead.
-const FORM_ENDPOINT = "";
-const form = document.getElementById("sr-form");
-const sent = document.getElementById("sr-sent");
-const fallback = document.getElementById("sr-fallback");
-if (!FORM_ENDPOINT) { form.hidden = true; fallback.hidden = false; }
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  for (const f of [form.elements.name, form.elements.email]) {
-    if (!f.checkValidity()) { f.reportValidity(); return; }
-  }
-  const button = form.querySelector("button");
-  button.disabled = true;
-  try {
-    const res = await fetch(FORM_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ name: form.elements.name.value, email: form.elements.email.value,
-        message: form.elements.message.value, _subject: "Subradar: new ping" })
-    });
-    if (!res.ok) throw new Error("send failed");
-    form.hidden = true;
-    sent.hidden = false;
-  } catch (err) {
-    button.disabled = false;
-    button.textContent = "TRY AGAIN";
-  }
-});
-</script>
 </body>
 </html>
