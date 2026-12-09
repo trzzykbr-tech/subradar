@@ -19,6 +19,9 @@
 :root{--sp-1:8px;--sp-2:16px;--sp-3:24px;--sp-4:32px;--sp-6:48px;--sp-8:64px;--ls-logo:0.38em;--ls-label:0.3em;--ls-display:0.12em}
 body{margin:0;background:#060504}
 a{color:#F3E9C6}a:hover{color:#FFFFFF}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+button:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
+.lb:hover{text-decoration:underline}
 a:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
 .sig{display:flex;flex-direction:column;gap:var(--sp-2);text-decoration:none}
 .sig:hover .sig-t{text-decoration:underline}
@@ -40,7 +43,7 @@ a:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
 
 <!-- 01: newest, full width -->
 <a class="sig" href="https://ra.co/events/2540665">
-<div style="position: relative; width: 100%; aspect-ratio: 21 / 9; border: 1px solid #3A352C; box-sizing: border-box; background: #0E0C0A; overflow: hidden">
+<div class="sr-slot" style="position: relative; width: 100%; aspect-ratio: 21 / 9; border: 1px solid #3A352C; box-sizing: border-box; background: #0E0C0A; overflow: hidden">
 <img src="/assets/hoppetosse.jpg" alt="Behind the decks at Hoppetosse, red light, the floor close to the booth" style="width: 100%; height: 100%; object-fit: cover; display: block">
 <span style="position: absolute; left: var(--sp-3); top: var(--sp-3); display: inline-flex; align-items: center; gap: var(--sp-1); font-size: 11px; letter-spacing: var(--ls-label); color: #F3E9C6"><span style="width: 8px; height: 8px; border-radius: 50%; background: #E0281E; display: inline-block"></span>LATEST</span>
 </div>
@@ -57,22 +60,12 @@ a:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
 <div class="sig-t" style="font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: var(--ls-display)">Mojo</div>
 <div style="font-size: 15px; line-height: 1.6; color: #B3AB97">On the radar. Berlin and Cologne.</div>
 </a>
-<a class="sig" href="https://www.youtube.com/watch?v=V8KMWvp0E3M&amp;t=2344s" style="flex: 1 1 400px; min-width: 0">
-<img src="/assets/muddshow-mojo.jpg" alt="Mojo at the decks for The Muddshow" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; border: 1px solid #3A352C; box-sizing: border-box">
-<div style="display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); font-size: 11px; letter-spacing: var(--ls-label); color: #B3AB97"><span>11.2026</span><span>TRANSMISSION</span></div>
-<div class="sig-t" style="font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: var(--ls-display)">Mojo · The Muddshow</div>
-<div style="font-size: 15px; line-height: 1.6; color: #B3AB97">Live set, video.</div>
-</a>
+<div class="sig" style="flex: 1 1 400px; min-width: 0"><div class="sr-slot" style="position: relative; width: 100%; aspect-ratio: 16 / 10; border: 1px solid #3A352C; box-sizing: border-box; overflow: hidden; background: #0E0C0A"><img src="/assets/muddshow-mojo.jpg" alt="Mojo at the decks for The Muddshow" style="width: 100%; height: 100%; object-fit: cover; display: block"><button type="button" data-embed="https://www.youtube-nocookie.com/embed/V8KMWvp0E3M?start=2344&amp;autoplay=1&amp;rel=0" data-kind="yt" data-title="Mojo at The Muddshow" data-fill="1" aria-label="Load the YouTube player and play Mojo at The Muddshow" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><span style="width: 56px; height: 56px; box-sizing: border-box; border-radius: 50%; border: 1px solid #F3E9C6; background: rgba(6,5,4,0.55); display: flex; align-items: center; justify-content: center; color: #F3E9C6"><svg viewBox="0 0 16 16" style="width: 14px; height: 14px; display: block" aria-hidden="true"><path d="M4 2.5L13 8L4 13.5Z" fill="none" stroke="currentColor" style="stroke-width:1.4; stroke-linejoin:round"></path></svg></span></button></div><div style="display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); font-size: 11px; letter-spacing: var(--ls-label); color: #B3AB97"><span>11.2026</span><span>TRANSMISSION</span><span>VIA YOUTUBE</span></div><div class="sig-t" style="font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: var(--ls-display)">Mojo · The Muddshow</div><div style="font-size: 15px; line-height: 1.6; color: #B3AB97">Live set, video.</div></div>
 </div>
 
 <!-- 04 + 05 + 06: third width -->
 <div style="display: flex; flex-wrap: wrap; gap: var(--sp-6) var(--sp-3)">
-<a class="sig" href="https://soundcloud.com/sapu_dj/live-golden-gate-02-08-2026" style="flex: 1 1 280px; min-width: 0">
-<img src="/assets/sapu.jpg" alt="SaPu behind the decks in orange club light" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; border: 1px solid #3A352C; box-sizing: border-box">
-<div style="display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); font-size: 11px; letter-spacing: var(--ls-label); color: #B3AB97"><span>02.08.2026</span><span>TRANSMISSION</span></div>
-<div class="sig-t" style="font-size: 17px; line-height: 1.3; font-weight: 700; letter-spacing: 0.04em">SaPu · Golden Gate, Berlin</div>
-<div style="font-size: 13px; line-height: 1.6; color: #B3AB97">Live recording.</div>
-</a>
+<div class="sig" style="flex: 1 1 280px; min-width: 0"><div class="sr-slot" style="position: relative; width: 100%; aspect-ratio: 1 / 1; border: 1px solid #3A352C; box-sizing: border-box; overflow: hidden"><img src="/assets/sapu.jpg" alt="SaPu behind the decks in orange club light" style="width: 100%; height: 100%; object-fit: cover; display: block"><button type="button" data-embed="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/sapu_dj/live-golden-gate-02-08-2026&amp;color=%23f3e9c6&amp;auto_play=true&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=true" data-kind="sc" data-title="SaPu Live at Golden Gate" data-fill="1" aria-label="Load the SoundCloud player and play SaPu at Golden Gate" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><span style="width: 56px; height: 56px; box-sizing: border-box; border-radius: 50%; border: 1px solid #F3E9C6; background: rgba(6,5,4,0.55); display: flex; align-items: center; justify-content: center; color: #F3E9C6"><svg viewBox="0 0 16 16" style="width: 14px; height: 14px; display: block" aria-hidden="true"><path d="M4 2.5L13 8L4 13.5Z" fill="none" stroke="currentColor" style="stroke-width:1.4; stroke-linejoin:round"></path></svg></span></button></div><div style="display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); font-size: 11px; letter-spacing: var(--ls-label); color: #B3AB97"><span>02.08.2026</span><span>TRANSMISSION</span><span>VIA SOUNDCLOUD</span></div><div class="sig-t" style="font-size: 17px; line-height: 1.3; font-weight: 700; letter-spacing: 0.04em">SaPu · Golden Gate, Berlin</div><div style="font-size: 13px; line-height: 1.6; color: #B3AB97">Live recording.</div></div>
 <a class="sig" href="https://www.discogs.com/de/label/3563323-Rhythm-By-Nature" style="flex: 1 1 280px; min-width: 0">
 <div style="width: 100%; aspect-ratio: 1 / 1; border: 1px solid #3A352C; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: var(--sp-6)">
 <img src="/assets/rhythm-by-nature.png" alt="Rhythm By Nature logo" style="width: 100%; height: auto; display: block; border-radius: 50%; box-shadow: 0 0 0 1px #3A352C">
@@ -81,12 +74,7 @@ a:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
 <div class="sig-t" style="font-size: 17px; line-height: 1.3; font-weight: 700; letter-spacing: 0.04em">Terry Francis · Juice EP</div>
 <div style="font-size: 13px; line-height: 1.6; color: #B3AB97">Rhythm By Nature. 12", vinyl only.</div>
 </a>
-<a class="sig" href="https://soundcloud.com/0gmojo/researchcologne" style="flex: 1 1 280px; min-width: 0">
-<img src="/assets/research-gewoelbe.jpg" alt="research, Gewölbe Cologne, cover" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; border: 1px solid #3A352C; box-sizing: border-box">
-<div style="display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); font-size: 11px; letter-spacing: var(--ls-label); color: #B3AB97"><span>08.02.2026</span><span>TRANSMISSION</span></div>
-<div class="sig-t" style="font-size: 17px; line-height: 1.3; font-weight: 700; letter-spacing: 0.04em">Mojo · research, Gewölbe Cologne</div>
-<div style="font-size: 13px; line-height: 1.6; color: #B3AB97">Live recording.</div>
-</a>
+<div class="sig" style="flex: 1 1 280px; min-width: 0"><div class="sr-slot" style="position: relative; width: 100%; aspect-ratio: 1 / 1; border: 1px solid #3A352C; box-sizing: border-box; overflow: hidden"><img src="/assets/research-gewoelbe.jpg" alt="research, Gewölbe Cologne, cover" style="width: 100%; height: 100%; object-fit: cover; display: block"><button type="button" data-embed="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/0gmojo/researchcologne&amp;color=%23f3e9c6&amp;auto_play=true&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=true" data-kind="sc" data-title="Mojo at research, Gewölbe Cologne" data-fill="1" aria-label="Load the SoundCloud player and play Mojo at research, Cologne" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><span style="width: 56px; height: 56px; box-sizing: border-box; border-radius: 50%; border: 1px solid #F3E9C6; background: rgba(6,5,4,0.55); display: flex; align-items: center; justify-content: center; color: #F3E9C6"><svg viewBox="0 0 16 16" style="width: 14px; height: 14px; display: block" aria-hidden="true"><path d="M4 2.5L13 8L4 13.5Z" fill="none" stroke="currentColor" style="stroke-width:1.4; stroke-linejoin:round"></path></svg></span></button></div><div style="display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); font-size: 11px; letter-spacing: var(--ls-label); color: #B3AB97"><span>08.02.2026</span><span>TRANSMISSION</span><span>VIA SOUNDCLOUD</span></div><div class="sig-t" style="font-size: 17px; line-height: 1.3; font-weight: 700; letter-spacing: 0.04em">Mojo · research, Gewölbe Cologne</div><div style="font-size: 13px; line-height: 1.6; color: #B3AB97">Live recording.</div></div>
 </div>
 
 <nav style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); border-top: 1px solid #3A352C; padding-top: var(--sp-2); font-size: 11px; letter-spacing: var(--ls-label)">
@@ -100,5 +88,56 @@ a:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
 <div style="display: inline-flex; align-items: center; min-height: 44px">BELOW THE SURFACE</div>
 </footer>
 </div>
+<script>
+// Click-to-load: the SoundCloud or YouTube player is only requested after a click.
+(function () {
+  var active = null;
+  function restore() {
+    if (!active) return;
+    active.slot.innerHTML = active.html;
+    active.slot.style.display = active.display;
+    active = null;
+  }
+  function frame(btn, fill) {
+    var f = document.createElement("iframe");
+    f.src = btn.getAttribute("data-embed");
+    f.title = btn.getAttribute("data-title");
+    f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    f.setAttribute("allowfullscreen", "");
+    f.loading = "eager";
+    f.style.border = "0";
+    f.style.display = "block";
+    f.style.width = "100%";
+    if (fill) { f.style.position = "absolute"; f.style.inset = "0"; f.style.height = "100%"; return f; }
+    if (btn.getAttribute("data-kind") === "yt") {
+      var box = document.createElement("div");
+      box.style.cssText = "position:relative;width:100%;aspect-ratio:16/9;background:#0E0C0A";
+      f.style.position = "absolute"; f.style.inset = "0"; f.style.height = "100%";
+      box.appendChild(f);
+      return box;
+    }
+    f.style.height = "166px";
+    return f;
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-embed]");
+    if (!btn) return;
+    var slotId = btn.getAttribute("data-slot");
+    var slot = slotId ? document.getElementById(slotId) : btn.closest(".sr-slot");
+    if (!slot) return;
+    if (!active || active.slot !== slot) { restore(); active = { slot: slot, html: slot.innerHTML, display: slot.style.display }; }
+    var fill = btn.hasAttribute("data-fill");
+    var node = frame(btn, fill);
+    slot.innerHTML = "";
+    if (!fill) { slot.style.display = "block"; }
+    slot.appendChild(node);
+    var via = document.getElementById("sr-via");
+    if (via) via.textContent = btn.getAttribute("data-kind") === "yt" ? "PLAYS VIA YOUTUBE" : "PLAYS VIA SOUNDCLOUD";
+    document.querySelectorAll('button[data-slot="' + slot.id + '"]').forEach(function (b) {
+      b.hidden = b.getAttribute("data-embed") === btn.getAttribute("data-embed");
+    });
+  });
+})();
+</script>
 </body>
 </html>

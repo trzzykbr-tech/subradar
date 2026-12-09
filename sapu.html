@@ -19,6 +19,9 @@
 :root{--sp-1:8px;--sp-2:16px;--sp-3:24px;--sp-4:32px;--sp-6:48px;--sp-8:64px;--ls-logo:0.38em;--ls-label:0.3em;--ls-display:0.12em}
 body{margin:0;background:#060504}
 a{color:#F3E9C6}a:hover{color:#FFFFFF}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+button:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
+.lb:hover{text-decoration:underline}
 a:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
 @keyframes sr-spin{to{transform:rotate(360deg)}}
 .sr-sweep{animation:sr-spin 8s linear infinite}
@@ -45,14 +48,8 @@ a:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
 <p style="margin: 0; font-size: 15px; letter-spacing: var(--ls-display); color: #B3AB97">PRODUCER · SELECTOR · LABEL HEAD</p>
 </div>
 <div style="border: 1px solid #3A352C; padding: var(--sp-3); display: flex; flex-direction: column; gap: var(--sp-2)">
-<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-1); font-size: 11px; letter-spacing: var(--ls-label); color: #B3AB97"><span>LISTEN · LATEST SET</span><span>SOUNDCLOUD</span></div>
-<div style="display: flex; align-items: center; gap: var(--sp-2)">
-<a href="https://soundcloud.com/sapu_dj/live-golden-gate-02-08-2026" aria-label="Play SaPu Live at Golden Gate on SoundCloud" style="flex: 0 0 auto; width: 48px; height: 48px; box-sizing: border-box; border-radius: 50%; border: 1px solid #F3E9C6; display: flex; align-items: center; justify-content: center; text-decoration: none"><svg viewBox="0 0 16 16" style="width: 14px; height: 14px; display: block" aria-hidden="true"><path d="M4 2.5L13 8L4 13.5Z" fill="none" stroke="currentColor" style="stroke-width:1.4; stroke-linejoin:round"></path></svg></a>
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-1)">
-<div style="font-size: 15px">Live @ Golden Gate, Berlin · 02.08.2026</div>
-<svg viewBox="0 0 240 24" preserveAspectRatio="none" style="width: 100%; height: 24px; display: block" aria-hidden="true"><path d="M1 9v6M7 6v12M13 8v8M19 3v18M25 7v10M31 10v4M37 5v14M43 8v8M49 2v20M55 6v12M61 9v6M67 4v16M73 7v10M79 10v4M85 5v14M91 3v18M97 8v8M103 6v12M109 9v6M115 4v16M121 7v10M127 2v20M133 6v12M139 9v6M145 5v14M151 8v8M157 3v18M163 7v10M169 10v4M175 6v12M181 4v16M187 8v8M193 5v14M199 9v6M205 7v10M211 3v18M217 8v8M223 6v12M229 10v4M235 7v10" fill="none" stroke="#F3E9C6" opacity="0.55" style="stroke-width:2"></path></svg>
-</div>
-</div>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-1); font-size: 11px; letter-spacing: var(--ls-label); color: #B3AB97"><span>LISTEN · LATEST SET</span><span>PLAYS VIA SOUNDCLOUD</span></div>
+<div class="sr-slot" style="display: flex; align-items: center; gap: var(--sp-2)"><button type="button" data-embed="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/sapu_dj/live-golden-gate-02-08-2026&amp;color=%23f3e9c6&amp;auto_play=true&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=true" data-kind="sc" data-title="SaPu Live at Golden Gate" aria-label="Load the SoundCloud player and play SaPu Live at Golden Gate" style="flex: 0 0 auto; width: 48px; height: 48px; box-sizing: border-box; border-radius: 50%; border: 1px solid #F3E9C6; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 16 16" style="width: 14px; height: 14px; display: block" aria-hidden="true"><path d="M4 2.5L13 8L4 13.5Z" fill="none" stroke="currentColor" style="stroke-width:1.4; stroke-linejoin:round"></path></svg></button><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-1)"><div style="font-size: 15px">Live @ Golden Gate, Berlin · 02.08.2026</div><svg viewBox="0 0 240 24" preserveAspectRatio="none" style="width: 100%; height: 24px; display: block" aria-hidden="true"><path d="M1 9v6M7 6v12M13 8v8M19 3v18M25 7v10M31 10v4M37 5v14M43 8v8M49 2v20M55 6v12M61 9v6M67 4v16M73 7v10M79 10v4M85 5v14M91 3v18M97 8v8M103 6v12M109 9v6M115 4v16M121 7v10M127 2v20M133 6v12M139 9v6M145 5v14M151 8v8M157 3v18M163 7v10M169 10v4M175 6v12M181 4v16M187 8v8M193 5v14M199 9v6M205 7v10M211 3v18M217 8v8M223 6v12M229 10v4M235 7v10" fill="none" stroke="#F3E9C6" opacity="0.55" style="stroke-width:2"></path></svg></div></div>
 <div style="display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); font-size: 13px">
 <a href="https://soundcloud.com/sapu_dj" style="display: inline-flex; align-items: center; min-height: 44px">SoundCloud</a>
 <a href="https://de.ra.co/dj/sapu" style="display: inline-flex; align-items: center; min-height: 44px">Resident Advisor</a>
@@ -86,5 +83,56 @@ a:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
 <div style="display: inline-flex; align-items: center; min-height: 44px">BELOW THE SURFACE</div>
 </footer>
 </div>
+<script>
+// Click-to-load: the SoundCloud or YouTube player is only requested after a click.
+(function () {
+  var active = null;
+  function restore() {
+    if (!active) return;
+    active.slot.innerHTML = active.html;
+    active.slot.style.display = active.display;
+    active = null;
+  }
+  function frame(btn, fill) {
+    var f = document.createElement("iframe");
+    f.src = btn.getAttribute("data-embed");
+    f.title = btn.getAttribute("data-title");
+    f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    f.setAttribute("allowfullscreen", "");
+    f.loading = "eager";
+    f.style.border = "0";
+    f.style.display = "block";
+    f.style.width = "100%";
+    if (fill) { f.style.position = "absolute"; f.style.inset = "0"; f.style.height = "100%"; return f; }
+    if (btn.getAttribute("data-kind") === "yt") {
+      var box = document.createElement("div");
+      box.style.cssText = "position:relative;width:100%;aspect-ratio:16/9;background:#0E0C0A";
+      f.style.position = "absolute"; f.style.inset = "0"; f.style.height = "100%";
+      box.appendChild(f);
+      return box;
+    }
+    f.style.height = "166px";
+    return f;
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-embed]");
+    if (!btn) return;
+    var slotId = btn.getAttribute("data-slot");
+    var slot = slotId ? document.getElementById(slotId) : btn.closest(".sr-slot");
+    if (!slot) return;
+    if (!active || active.slot !== slot) { restore(); active = { slot: slot, html: slot.innerHTML, display: slot.style.display }; }
+    var fill = btn.hasAttribute("data-fill");
+    var node = frame(btn, fill);
+    slot.innerHTML = "";
+    if (!fill) { slot.style.display = "block"; }
+    slot.appendChild(node);
+    var via = document.getElementById("sr-via");
+    if (via) via.textContent = btn.getAttribute("data-kind") === "yt" ? "PLAYS VIA YOUTUBE" : "PLAYS VIA SOUNDCLOUD";
+    document.querySelectorAll('button[data-slot="' + slot.id + '"]').forEach(function (b) {
+      b.hidden = b.getAttribute("data-embed") === btn.getAttribute("data-embed");
+    });
+  });
+})();
+</script>
 </body>
 </html>
