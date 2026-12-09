@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/font.css">
 <style>
 [hidden]{display:none !important}
-@media (max-width: 700px){main div:has(> svg[viewBox="4 4 392 392"]){max-width:280px;margin:0 auto} footer{justify-content:center !important;text-align:center}}
+@media (max-width: 700px){main div:has(> svg[viewBox="4 4 392 392"]){max-width:280px;margin:0 auto} footer{flex-direction:column !important;justify-content:center !important;align-items:center !important;gap:0 !important;text-align:center} footer > *{min-height:36px !important}}
 :root{--sp-1:8px;--sp-2:16px;--sp-3:24px;--sp-4:32px;--sp-6:48px;--sp-8:64px;--ls-logo:0.38em;--ls-label:0.3em;--ls-display:0.12em}
 body{margin:0;background:#060504}
 a{color:#F3E9C6;text-decoration-color:#3A352C;text-underline-offset:4px}a:hover{color:#FFFFFF}
@@ -63,10 +63,11 @@ a:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
 <details class="sr-more" style="margin: 0">
 <summary style="display: inline-flex; align-items: center; gap: var(--sp-1); min-height: 44px; cursor: pointer; list-style: none; font-size: 11px; letter-spacing: var(--ls-label); color: #B3AB97">FULL BIO <span class="sr-more-icon" aria-hidden="true">+</span></summary>
 <div style="display: flex; flex-direction: column; gap: var(--sp-2); padding-top: var(--sp-1)">
-<p style="margin: 0;">SaPu is a Dutch-born, Berlin-based vinyl DJ known for his deep, groove-driven sets and extensive record collection. His roots are in the UK house and tech house sound, which he now carries through Berlin's dancefloors.</p>
-<p style="margin: 0">His sets unfold as journeys rather than moments, built from rare records and held together with a storyteller's patience. Everything starts in the crates: a lifelong digger, his collection reflects his character and curiosity.</p>
-<p style="margin: 0">He is a regular at Golden Gate and has played Club der Visionaere, Tresor and the Hoppetosse in Berlin, plus ADE in Amsterdam, Vilnius and Lisbon.</p>
-<p style="margin: 0">In 2023 he launched Rhythm By Nature, a vinyl only label that puts UK originals Terry Francis and Grant Dell next to new music from Nail, Tripmastaz, Snad, Tommy Vicari Jnr and SaPu himself. His own EPs follow on Long Vehicle, Prozpektiva and Oddysee.</p>
+<p style="margin: 0">SaPu is a Dutch-born, Berlin-based vinyl DJ known for his deep, groove-driven sets and extensive record collection.</p>
+<p style="margin: 0">A lifelong record collector, SaPu plays sets that unfold as journeys rather than moments. Deeply rooted in house music and the early UK tech house movement, his sound is shaped by years of digging, timeless grooves and a deep connection to the dancefloor.</p>
+<p style="margin: 0">A regular behind the decks at Berlin's Golden Gate, he has also played at Club der Visionaere, Tresor and Hoppetosse, as well as internationally at ADE in Amsterdam, Vilnius and Lisbon.</p>
+<p style="margin: 0">In 2023, he founded Rhythm By Nature, an independent vinyl-only label dedicated to deeper underground house music. The label features releases from Terry Francis, Grant Dell, Nail, Tommy Vicari Jnr and SaPu himself, alongside contributions from Tripmastaz and Snad.</p>
+<p style="margin: 0">Alongside DJing, SaPu continues to develop his own productions, with upcoming releases in 2027 on respected labels Long Vehicle, Prozpektiva and Oddysee.</p>
 </div>
 </details>
 </div>
@@ -102,7 +103,8 @@ a:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
   function restore() {
     if (!active) return;
     active.slot.innerHTML = active.html;
-    active.slot.style.display = active.display;
+    active.slot.style.cssText = active.css;
+    var t0 = document.getElementById("sr-title"); if (t0 && active.title) t0.textContent = active.title;
     active = null;
   }
   function frame(btn, fill) {
@@ -123,7 +125,7 @@ a:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
       box.appendChild(f);
       return box;
     }
-    f.style.height = "166px";
+    f.style.height = btn.getAttribute("data-kind") === "bc" ? "120px" : "166px";
     return f;
   }
   document.addEventListener("click", function (e) {
@@ -132,14 +134,15 @@ a:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
     var slotId = btn.getAttribute("data-slot");
     var slot = slotId ? document.getElementById(slotId) : btn.closest(".sr-slot");
     if (!slot) return;
-    if (!active || active.slot !== slot) { restore(); active = { slot: slot, html: slot.innerHTML, display: slot.style.display }; }
+    if (!active || active.slot !== slot) { restore(); var tt = document.getElementById("sr-title"); active = { slot: slot, html: slot.innerHTML, css: slot.style.cssText, title: tt ? tt.textContent : "" }; }
     var fill = btn.hasAttribute("data-fill");
     var node = frame(btn, fill);
     slot.innerHTML = "";
-    if (!fill) { slot.style.display = "block"; }
+    if (!fill) { slot.style.display = "block"; slot.style.aspectRatio = "auto"; slot.style.border = "0"; }
+    var tl = document.getElementById("sr-title"); if (tl) tl.textContent = btn.getAttribute("data-title");
     slot.appendChild(node);
     var via = document.getElementById("sr-via");
-    if (via) via.textContent = btn.getAttribute("data-kind") === "yt" ? "PLAYS VIA YOUTUBE" : "PLAYS VIA SOUNDCLOUD";
+    if (via) via.textContent = btn.getAttribute("data-kind") === "yt" ? "PLAYS VIA YOUTUBE" : (btn.getAttribute("data-kind") === "bc" ? "PLAYS VIA BANDCAMP" : "PLAYS VIA SOUNDCLOUD");
     document.querySelectorAll('button[data-slot="' + slot.id + '"]').forEach(function (b) {
       b.hidden = b.getAttribute("data-embed") === btn.getAttribute("data-embed");
     });

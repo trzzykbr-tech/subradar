@@ -15,10 +15,13 @@
 <link rel="stylesheet" href="/font.css">
 <style>
 [hidden]{display:none !important}
-@media (max-width: 700px){main div:has(> svg[viewBox="4 4 392 392"]){max-width:280px;margin:0 auto} footer{justify-content:center !important;text-align:center}}
+@media (max-width: 700px){main div:has(> svg[viewBox="4 4 392 392"]){max-width:280px;margin:0 auto} footer{flex-direction:column !important;justify-content:center !important;align-items:center !important;gap:0 !important;text-align:center} footer > *{min-height:36px !important}}
 :root{--sp-1:8px;--sp-2:16px;--sp-3:24px;--sp-4:32px;--sp-6:48px;--sp-8:64px;--ls-logo:0.38em;--ls-label:0.3em;--ls-display:0.12em}
 body{margin:0;background:#060504}
 a{color:#F3E9C6;text-decoration-color:#3A352C;text-underline-offset:4px}a:hover{color:#FFFFFF}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+button:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
+.lb:hover{text-decoration:underline}
 a:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
 @keyframes sr-spin{to{transform:rotate(360deg)}}
 .sr-sweep{animation:sr-spin 8s linear infinite}
@@ -45,17 +48,12 @@ a:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
 <p style="margin: 0; font-size: 11px; letter-spacing: var(--ls-label); color: #B3AB97">VINYL ONLY · BERLIN · SINCE 2023</p>
 </div>
 <div style="border-top: 1px solid #3A352C; padding-top: var(--sp-3); display: flex; flex-direction: column; gap: var(--sp-2)">
-<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-1); font-size: 11px; letter-spacing: var(--ls-label); color: #B3AB97"><span>LISTEN · LATEST RELEASE</span><span>RBN006</span></div>
-<div style="display: flex; align-items: center; gap: var(--sp-2)">
-<a href="https://www.discogs.com/de/label/3563323-Rhythm-By-Nature" aria-label="Rhythm By Nature releases on Discogs" style="flex: 0 0 auto; width: 48px; height: 48px; box-sizing: border-box; border-radius: 50%; border: 1px solid #8C8574; display: flex; align-items: center; justify-content: center; text-decoration: none"><svg viewBox="0 0 16 16" style="width: 14px; height: 14px; display: block" aria-hidden="true"><path d="M4 2.5L13 8L4 13.5Z" fill="none" stroke="currentColor" style="stroke-width:1.4; stroke-linejoin:round"></path></svg></a>
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-1)">
-<div style="font-size: 15px">Terry Francis · Juice EP</div>
-<svg viewBox="0 0 240 24" preserveAspectRatio="none" style="width: 100%; height: 24px; display: block" aria-hidden="true"><path d="M1 9v6M7 6v12M13 8v8M19 3v18M25 7v10M31 10v4M37 5v14M43 8v8M49 2v20M55 6v12M61 9v6M67 4v16M73 7v10M79 10v4M85 5v14M91 3v18M97 8v8M103 6v12M109 9v6M115 4v16M121 7v10M127 2v20M133 6v12M139 9v6M145 5v14M151 8v8M157 3v18M163 7v10M169 10v4M175 6v12M181 4v16M187 8v8M193 5v14M199 9v6M205 7v10M211 3v18M217 8v8M223 6v12M229 10v4M235 7v10" fill="none" stroke="#F3E9C6" opacity="0.3" style="stroke-width:2"></path></svg>
-</div>
-</div>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-1); font-size: 11px; letter-spacing: var(--ls-label); color: #B3AB97"><span>LISTEN · LATEST RELEASE · RBN006</span><span>PLAYS VIA BANDCAMP</span></div>
+<div class="sr-slot" style="display: flex; align-items: center; gap: var(--sp-2)"><button type="button" data-embed="https://bandcamp.com/EmbeddedPlayer/album=641864722/size=large/bgcol=060504/linkcol=f3e9c6/tracklist=false/artwork=small/transparent=true/" data-kind="bc" data-title="Terry Francis, Juice EP" aria-label="Load the Bandcamp player and play Terry Francis, Juice EP" style="flex: 0 0 auto; width: 48px; height: 48px; box-sizing: border-box; border-radius: 50%; border: 1px solid #8C8574; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 16 16" style="width: 14px; height: 14px; display: block" aria-hidden="true"><path d="M4 2.5L13 8L4 13.5Z" fill="none" stroke="currentColor" style="stroke-width:1.4; stroke-linejoin:round"></path></svg></button><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-1)"><div style="font-size: 15px">Terry Francis · Juice EP</div><svg viewBox="0 0 240 24" preserveAspectRatio="none" style="width: 100%; height: 24px; display: block" aria-hidden="true"><path d="M1 9v6M7 6v12M13 8v8M19 3v18M25 7v10M31 10v4M37 5v14M43 8v8M49 2v20M55 6v12M61 9v6M67 4v16M73 7v10M79 10v4M85 5v14M91 3v18M97 8v8M103 6v12M109 9v6M115 4v16M121 7v10M127 2v20M133 6v12M139 9v6M145 5v14M151 8v8M157 3v18M163 7v10M169 10v4M175 6v12M181 4v16M187 8v8M193 5v14M199 9v6M205 7v10M211 3v18M217 8v8M223 6v12M229 10v4M235 7v10" fill="none" stroke="#F3E9C6" opacity="0.3" style="stroke-width:2"></path></svg></div></div>
 <div style="display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); font-size: 11px; letter-spacing: var(--ls-label)">
-<a href="https://www.discogs.com/de/label/3563323-Rhythm-By-Nature" style="display: inline-flex; align-items: center; min-height: 44px; color: #B3AB97; text-decoration: none">DISCOGS</a>
+<a href="https://rhythmbynature.bandcamp.com/album/juice-ep" style="display: inline-flex; align-items: center; min-height: 44px; color: #B3AB97; text-decoration: none">BANDCAMP</a>
 <a href="https://www.instagram.com/rhythmbynature_records/" style="display: inline-flex; align-items: center; min-height: 44px; color: #B3AB97; text-decoration: none">INSTAGRAM</a>
+<a href="https://www.discogs.com/de/label/3563323-Rhythm-By-Nature" style="display: inline-flex; align-items: center; min-height: 44px; color: #B3AB97; text-decoration: none">DISCOGS</a>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: var(--sp-2); font-size: 15px; line-height: 1.7; color: #B3AB97">
@@ -70,8 +68,10 @@ a:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
 <div style="display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); padding: var(--sp-2) 0; border-bottom: 1px solid #3A352C"><dt style="flex: 0 0 160px; font-size: 11px; letter-spacing: var(--ls-label); color: #B3AB97; padding-top: 3px">FIRST RETURN</dt><dd style="margin: 0; flex: 1 1 240px; font-size: 13px; line-height: 1.6; color: #B3AB97"><a href="https://ra.co/events/2540665">Hoppetosse, Berlin, 21.11.2026</a>. Full house, until the last record.</dd></div>
 <div style="display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); padding: var(--sp-2) 0; border-bottom: 1px solid #3A352C"><dt style="flex: 0 0 160px; font-size: 11px; letter-spacing: var(--ls-label); color: #B3AB97; padding-top: 3px">BOOKABLE FOR</dt><dd style="margin: 0; flex: 1 1 240px; font-size: 13px; line-height: 1.6; color: #B3AB97">Label showcases, hosted nights, festival stage takeovers, record store events</dd></div>
 </dl>
+<div style="display: flex; flex-direction: column; gap: var(--sp-2)"><div style="font-size: 11px; letter-spacing: var(--ls-label); color: #B3AB97">BOOKING</div><div style="display: flex; flex-direction: column; gap: var(--sp-1)"><a href="mailto:booking@subradar-agency.com?subject=Rhythm%20By%20Nature%20showcase" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: 17px; letter-spacing: 0.04em">booking@subradar-agency.com</a><div style="font-size: 13px; color: #B3AB97">Tristan Kabir · Subradar Agency, Berlin</div></div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3)">
 <a href="mailto:booking@subradar-agency.com?subject=Rhythm%20By%20Nature%20showcase" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--sp-3); border: 1px solid #3A352C; font-size: 11px; letter-spacing: var(--ls-label); text-decoration: none">PING FOR BOOKING</a>
+</div>
 </div>
 </div>
 </div>
@@ -86,5 +86,58 @@ a:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
 <div style="display: inline-flex; align-items: center; min-height: 44px">BELOW THE SURFACE</div>
 </footer>
 </div>
+<script>
+// Click-to-load: the SoundCloud or YouTube player is only requested after a click.
+(function () {
+  var active = null;
+  function restore() {
+    if (!active) return;
+    active.slot.innerHTML = active.html;
+    active.slot.style.cssText = active.css;
+    var t0 = document.getElementById("sr-title"); if (t0 && active.title) t0.textContent = active.title;
+    active = null;
+  }
+  function frame(btn, fill) {
+    var f = document.createElement("iframe");
+    f.src = btn.getAttribute("data-embed");
+    f.title = btn.getAttribute("data-title");
+    f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    f.setAttribute("allowfullscreen", "");
+    f.loading = "eager";
+    f.style.border = "0";
+    f.style.display = "block";
+    f.style.width = "100%";
+    if (fill) { f.style.position = "absolute"; f.style.inset = "0"; f.style.height = "100%"; return f; }
+    if (btn.getAttribute("data-kind") === "yt") {
+      var box = document.createElement("div");
+      box.style.cssText = "position:relative;width:100%;aspect-ratio:16/9;background:#0E0C0A";
+      f.style.position = "absolute"; f.style.inset = "0"; f.style.height = "100%";
+      box.appendChild(f);
+      return box;
+    }
+    f.style.height = btn.getAttribute("data-kind") === "bc" ? "120px" : "166px";
+    return f;
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-embed]");
+    if (!btn) return;
+    var slotId = btn.getAttribute("data-slot");
+    var slot = slotId ? document.getElementById(slotId) : btn.closest(".sr-slot");
+    if (!slot) return;
+    if (!active || active.slot !== slot) { restore(); var tt = document.getElementById("sr-title"); active = { slot: slot, html: slot.innerHTML, css: slot.style.cssText, title: tt ? tt.textContent : "" }; }
+    var fill = btn.hasAttribute("data-fill");
+    var node = frame(btn, fill);
+    slot.innerHTML = "";
+    if (!fill) { slot.style.display = "block"; slot.style.aspectRatio = "auto"; slot.style.border = "0"; }
+    var tl = document.getElementById("sr-title"); if (tl) tl.textContent = btn.getAttribute("data-title");
+    slot.appendChild(node);
+    var via = document.getElementById("sr-via");
+    if (via) via.textContent = btn.getAttribute("data-kind") === "yt" ? "PLAYS VIA YOUTUBE" : (btn.getAttribute("data-kind") === "bc" ? "PLAYS VIA BANDCAMP" : "PLAYS VIA SOUNDCLOUD");
+    document.querySelectorAll('button[data-slot="' + slot.id + '"]').forEach(function (b) {
+      b.hidden = b.getAttribute("data-embed") === btn.getAttribute("data-embed");
+    });
+  });
+})();
+</script>
 </body>
 </html>
