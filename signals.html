@@ -23,7 +23,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 button:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
 .lb:hover{text-decoration:underline}
 a:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
-.sig{display:flex;flex-direction:column;gap:var(--sp-2);text-decoration:none}
+.sig{display:flex;flex-direction:column;gap:var(--sp-2);text-decoration:none;border-top:1px solid #3A352C;padding-top:var(--sp-3)}
+.sig-first{border-top:0;padding-top:0}
 .sig:hover .sig-t{text-decoration:underline}
 </style>
 </head>
@@ -42,10 +43,11 @@ a:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
 </div>
 
 <!-- 01: newest, full width -->
-<a class="sig" href="https://ra.co/events/2540665">
+<a class="sig sig-first" href="https://ra.co/events/2540665">
+<span style="display: inline-flex; align-items: center; gap: var(--sp-1); font-size: 11px; letter-spacing: var(--ls-label); color: #F3E9C6"><span style="width: 8px; height: 8px; border-radius: 50%; background: #E0281E; display: inline-block"></span>LATEST</span>
 <div class="sr-slot" style="position: relative; width: 100%; aspect-ratio: 21 / 9; border: 1px solid #3A352C; box-sizing: border-box; background: #0E0C0A; overflow: hidden">
 <img src="/assets/hoppetosse.jpg" alt="Behind the decks at Hoppetosse, red light, the floor close to the booth" style="width: 100%; height: 100%; object-fit: cover; display: block">
-<span style="position: absolute; left: var(--sp-3); top: var(--sp-3); display: inline-flex; align-items: center; gap: var(--sp-1); font-size: 11px; letter-spacing: var(--ls-label); color: #F3E9C6"><span style="width: 8px; height: 8px; border-radius: 50%; background: #E0281E; display: inline-block"></span>LATEST</span>
+
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); font-size: 11px; letter-spacing: var(--ls-label); color: #B3AB97"><span>21.11.2026</span><span>RETURN</span></div>
 <div class="sig-t" style="font-size: 24px; line-height: 1.35; font-weight: 400; letter-spacing: 0.24em; text-transform: uppercase">Rhythm By Nature · Hoppetosse, Berlin</div>
