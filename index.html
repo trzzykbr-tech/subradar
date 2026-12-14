@@ -112,7 +112,13 @@ button:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
 .sr-d-links a:hover{color:#F3E9C6}
 @media (max-width:700px){.sr-d-links{gap:8px;letter-spacing:0.2em}}
 .sr-d-log{display:flex;flex-direction:column}
-.sr-d-entry{display:grid;grid-template-columns:96px 1fr;gap:var(--sp-2);padding:var(--sp-2) 0;border-top:1px solid #3A352C}
+.sr-d-entry{display:grid;grid-template-columns:118px 1fr;gap:4px var(--sp-2);width:100%;margin:0;padding:var(--sp-2) 0;background:none;border:0;border-top:1px solid #3A352C;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.sr-d-entry .sr-d-line{margin:0;display:block}
+.sr-d-go{font-style:normal;display:inline-block;margin-left:10px;opacity:0;transform:translateX(-4px);transition:opacity .3s,transform .3s}
+.sr-d-entry:hover b{color:#FFFFFF}
+.sr-d-entry:hover .sr-d-go,.sr-d-entry:focus-visible .sr-d-go{opacity:1;transform:none}
+.sr-d-entry:focus-visible{outline:1px solid #F3E9C6;outline-offset:4px}
+@media (max-width:700px){.sr-d-entry{grid-template-columns:1fr;gap:4px}.sr-d-entry .sr-d-line{grid-row:auto}}
 .sr-d-entry:first-child{border-top:0;padding-top:0}
 .sr-d-entry b{font-weight:400;font-size:13px;letter-spacing:0.12em;color:#F3E9C6}
 .sr-d-entry span{font-size:13px;color:#B3AB97}
@@ -208,6 +214,8 @@ html.sr-flat .sr-lockhint{display:none}
 html.sr-flat .sr-roster{position:static;margin-top:var(--sp-3);animation:none}
 @media (max-width:700px){.sr-roster{position:static;margin-top:var(--sp-3);animation:none}}
 
+.sr-d-mailnote{margin:0;font-size:12px;line-height:1.6;color:#F3E9C6;animation:sr-fadein .5s both}
+@keyframes sr-fadein{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .sr-hit:hover,.sr-hit:focus-visible{outline:1px solid rgba(243,233,198,0.55);outline-offset:2px}
 </style>
 </head>
@@ -290,7 +298,7 @@ p: ['Club records for deeper dancefloors.', 'An independent, vinyl only label, f
 facts: [['CATALOGUE', 'Terry Francis, Grant Dell, Nail, Tripmastaz, Snad, Tommy Vicari Jnr and SaPu'], ['FIRST RETURN', 'Hoppetosse, Berlin, 21.11.2026. Full house, until the last record.'], ['BOOKABLE FOR', 'Label showcases, hosted nights, festival stage takeovers, record store events']], next: 'sapu',
 links: [['BANDCAMP','https://rhythmbynature.bandcamp.com/album/juice-ep'],['INSTAGRAM','https://www.instagram.com/rhythmbynature_records/'],['DISCOGS','https://www.discogs.com/de/label/3563323-Rhythm-By-Nature']], title: 'Rhythm By Nature', play: { title: 'TERRY FRANCIS · JUICE EP', via: 'BANDCAMP', kind: 'bc', url: 'https://bandcamp.com/EmbeddedPlayer/album=641864722/size=large/bgcol=060504/linkcol=f3e9c6/tracklist=false/artwork=small/transparent=true/' } },
 signals: { name: 'SIGNALS', diamond: true, kick: 'RADAR LOG · NEWEST FIRST', href: '/signals',
-log: [['21.11.2026', 'RETURN', 'Rhythm By Nature · Hoppetosse, Berlin', 'Full house, until the last record.'], ['11.2026', 'CONTACT', 'MOJO', 'On the radar. Berlin and Cologne.'], ['11.2026', 'TRANSMISSION', 'MOJO · The Muddshow', 'Live set, video.'], ['02.08.2026', 'TRANSMISSION', 'SaPu · Golden Gate, Berlin', 'Live recording.'], ['15.05.2026', 'RELEASE · RBN006', 'Terry Francis · Juice EP', 'Rhythm By Nature. 12", vinyl only.']],
+log: [['21.11.2026', 'RETURN', 'Rhythm By Nature · Hoppetosse, Berlin', 'Full house, until the last record.', 'rbn'], ['11.2026', 'CONTACT', 'MOJO', 'On the radar. Berlin and Cologne.', 'mojo'], ['11.2026', 'TRANSMISSION', 'MOJO · The Muddshow', 'Live set, video.', 'mojo'], ['02.08.2026', 'TRANSMISSION', 'SaPu · Golden Gate, Berlin', 'Live recording.', 'sapu'], ['15.05.2026', 'RELEASE · RBN006', 'Terry Francis · Juice EP', 'Rhythm By Nature. 12", vinyl only.', 'rbn']],
 listen: 'FULL LOG', next: 'sapu' }
 };
 const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -299,7 +307,7 @@ const tween = (ms, fn) => new Promise((res) => { const t0 = performance.now(); c
 const lerp = (a, b, t) => a + (b - a) * t;
 const mark = (d) => d.diamond ? '<span style="width:7px;height:7px;border:1px solid #F3E9C6;transform:rotate(45deg);display:inline-block;flex:0 0 auto"></span>' : '<span style="width:7px;height:7px;border-radius:50%;background:#E0281E;display:inline-block;flex:0 0 auto"></span>';
 const body = (d) => {
-if (d.log) return '<div class="sr-d-log sr-di" style="--d:.25s">' + d.log.map((e) => '<div class="sr-d-entry"><p class="sr-d-line">' + e[0] + '</p><b>' + e[2] + '</b><span>' + e[1] + ' · ' + e[3] + '</span></div>').join('') + '</div>';
+if (d.log) return '<div class="sr-d-log sr-di" style="--d:.25s">' + d.log.map((e) => '<button type="button" class="sr-d-entry" data-drop-next="' + e[4] + '" aria-label="' + e[2] + ', open ' + D[e[4]].name + '"><span class="sr-d-line">' + e[0] + '</span><b>' + e[2] + '<i class="sr-d-go" aria-hidden="true">→</i></b><span>' + e[1] + ' · ' + e[3] + '</span></button>').join('') + '</div>';
 return '<div class="sr-d-grid"><img class="sr-d-img sr-di" style="--d:.2s" src="' + d.img + '" alt="' + d.alt + '"><div class="sr-d-col"><p class="sr-d-line sr-di" style="--d:.3s">' + d.line + '</p>' + d.p.map((x, i) => '<p class="sr-d-p sr-di" style="--d:' + (.4 + i * .1) + 's">' + x + '</p>').join('') + '<dl class="sr-d-facts sr-di" style="--d:.6s">' + d.facts.map((f) => '<dt>' + f[0] + '</dt><dd>' + f[1] + '</dd>').join('') + '</dl></div></div><div class="sr-d-cta sr-di" style="--d:.7s"><div class="sr-d-acts"><a class="sr-d-req" href="' + reqHref(d) + '">REQUEST DATES</a><button type="button" class="sr-d-copy" data-copy="booking@subradar-agency.com">COPY ADDRESS</button><a class="sr-d-listen" href="' + d.href + '">FULL PROFILE →</a></div><p class="sr-d-reply">Send a signal and we return within 48 hours. Press kit and tech rider on request.</p></div>' + playBlock(d);
 };
 const reqHref = (d) => 'mailto:booking@subradar-agency.com?subject=' + encodeURIComponent('Booking request: ' + d.title) + '&body=' + encodeURIComponent('Hi,\n\nArtist: ' + d.title + '\nDate(s):\nCity / venue:\nSet length:\nEvent link:\n\n');
@@ -569,6 +577,10 @@ document.addEventListener('click', (e) => {
 const t = e.target; if (!t.closest) return;
 const c = t.closest('[data-drop-close]');
 if (c) { e.preventDefault(); close(false); return; }
+const rq = t.closest('.sr-d-req');
+if (rq) { const v = 'booking@subradar-agency.com'; try { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).catch(() => {}); } catch (x) {}
+const cta = rq.closest('.sr-d-cta'); if (cta && !cta.querySelector('.sr-d-mailnote')) { const n = document.createElement('p'); n.className = 'sr-d-mailnote'; n.setAttribute('role', 'status'); n.textContent = 'Opening your mail app. Nothing opened? The address is copied: ' + v; cta.appendChild(n); }
+return; }
 const cp = t.closest('[data-copy]');
 if (cp) { e.preventDefault(); const v = cp.dataset.copy; const done = () => { const o = cp.dataset.label || cp.textContent; cp.dataset.label = o; if (!cp.style.width) cp.style.width = cp.offsetWidth + 'px'; cp.textContent = cp.dataset.done || 'COPIED ✓'; cp.classList.add('is-done'); clearTimeout(cp.__t); cp.__t = setTimeout(() => { cp.textContent = o; cp.classList.remove('is-done'); cp.style.width = ''; }, 2000); };
 const fb = () => { const ta = document.createElement('textarea'); ta.value = v; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (x) {} ta.remove(); done(); };
