@@ -126,7 +126,7 @@ button:focus-visible{outline:1px solid #F3E9C6;outline-offset:3px}
 .sr-sticky{height:calc(var(--rw) * 0.66 + 76px)}
 .sr-depth{position:absolute;left:0;right:0;pointer-events:none;top:calc(var(--rw) * 0.66 + 30px)}
 .sr-drop{margin-top:-24px}
-.sr-hint{position:absolute;left:0;right:0;top:calc(100% + 20px);margin:0;text-align:center;font-size:11px;letter-spacing:var(--ls-label);color:#8C8574;pointer-events:none;animation:sr-hintfade linear both;animation-duration:1000ms;animation-play-state:paused}
+.sr-hint{position:absolute;left:0;right:0;top:calc(100% + 64px);margin:0;text-align:center;font-size:14px;letter-spacing:var(--ls-label);color:#8C8574;pointer-events:none;animation:sr-hintfade linear both;animation-duration:1000ms;animation-play-state:paused}
 .sr-hint span{display:inline-block;animation:sr-bob 2.4s ease-in-out infinite}
 @keyframes sr-hintfade{0%{opacity:1}100%{opacity:0}}
 @keyframes sr-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
@@ -168,13 +168,30 @@ html.sr-flat .sr-tags{display:none}
 .sr-otag.is-flown{visibility:hidden}
 .sr-fly .sr-dot,.sr-otag .sr-dot{width:6px;height:6px;border-radius:50%;background:#E0281E;flex:0 0 auto}
 
+.sr-logo{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:44px}
+.sr-tagline{font-size:9px;letter-spacing:0.3em;color:#8C8574}
+@media (max-width:700px){.sr-tagline{font-size:8px;letter-spacing:0.18em;max-width:230px;line-height:1.5}}
+.sr-d-copy{background:none;border:1px solid #3A352C;min-height:44px;padding:0 var(--sp-2);font:inherit;font-size:11px;letter-spacing:var(--ls-label);color:#B3AB97;cursor:pointer;transition:border-color .3s,color .3s}
+.sr-d-copy:hover{border-color:#B3AB97;color:#F3E9C6}
+.sr-d-copy.is-done{border-color:#F3E9C6;color:#F3E9C6}
+.sr-d-cta{display:flex;flex-direction:column;gap:var(--sp-1);border-top:1px solid #3A352C;padding-top:var(--sp-3)}
+.sr-d-acts .sr-d-listen{margin-left:auto}
+@media (max-width:700px){.sr-d-acts .sr-d-listen{margin-left:0}}
+.sr-d-reply{margin:0;font-size:13px;line-height:1.6;color:#8C8574}
+.sr-d-note{color:#8C8574}
+.sr-book{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);border-top:1px solid #3A352C;padding-top:var(--sp-4);text-align:center}
+.sr-book-line{margin:0;font-size:11px;letter-spacing:var(--ls-label);color:#B3AB97}
+.sr-book-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--sp-2)}
+.sr-book-mail{display:inline-flex;align-items:center;min-height:44px;font-size:13px;letter-spacing:var(--ls-label);text-decoration:none}
+.sr-book-note{margin:0;font-size:12px;color:#8C8574}
+
 .sr-hit:hover,.sr-hit:focus-visible{outline:1px solid rgba(243,233,198,0.55);outline-offset:2px}
 </style>
 </head>
 <body>
 <div class="sr-page" style="min-height: 100vh; box-sizing: border-box; background: #060504; color: #F3E9C6; font-family: 'Courier Prime', 'Courier New', monospace; display: flex; flex-direction: column">
 <header style="display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); width: 100%; max-width: 1040px; margin: 0 auto; box-sizing: border-box; padding: var(--sp-2) var(--sp-3); font-size: 12px; letter-spacing: var(--ls-logo)">
-<div style="display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px">SUBRADAR<span style="color: #B3AB97">AGENCY</span></div>
+<div class="sr-logo"><div style="display: inline-flex; align-items: center; gap: var(--sp-2)">SUBRADAR<span style="color: #B3AB97">AGENCY</span></div><span class="sr-tagline">BOOKING AGENCY BUILT AROUND VINYL AND ITS CULTURE</span></div>
 <nav style="display: flex; align-items: center; gap: var(--sp-4)"><a href="/signals" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">SIGNALS</a></nav>
 </header>
 <main style="flex: 1; width: 100%; max-width: 760px; margin: 0 auto; box-sizing: border-box; padding: var(--sp-1) var(--sp-3) var(--sp-8); display: flex; flex-direction: column; align-items: center; gap: var(--sp-6)"><h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Subradar Agency · Berlin · MOJO, SaPu, Rhythm By Nature</h1>
@@ -189,9 +206,9 @@ html.sr-flat .sr-tags{display:none}
 <a class="sr-hit" href="/sapu" aria-label="SaPu" style="left: 67%; top: 52%; width: 18%; height: 13%"></a>
 <a class="sr-hit" href="/mojo" aria-label="MOJO" style="left: 18%; top: 70.5%; width: 17.5%; height: 13%"></a>
 <p class="sr-hint">SCROLL TO DESCEND <span>↓</span></p><div class="sr-pitch"><span style="color: #B3AB97">+8</span><input type="range" min="-8" max="8" step="0.1" value="0" id="sr-pitch" aria-label="Pitch: radar speed. Double-click to reset."></input><span style="color: #B3AB97">−8</span><span>PITCH</span><span id="sr-pitch-val" style="color: #F3E9C6; min-width: 4ch; text-align: center">0.0</span></div><a class="sr-island" tabindex="-1" aria-hidden="true" data-drop="signals" href="/signals" aria-label="Signals" style="left: 21.13%; top: 33.33%"><span class="sr-pad"></span><span class="sr-post"><span class="sr-tag"><span style="width: 7px; height: 7px; border: 1px solid #F3E9C6; transform: rotate(45deg); display: inline-block; flex: 0 0 auto"></span><span class="sr-tagtext"><span>SIGNALS</span><span class="sr-sub">RADAR LOG</span></span></span><span class="sr-stalk" style="height: 140px"></span></span></a>
-<a class="sr-island" tabindex="-1" aria-hidden="true" data-drop="rbn" href="/rhythm-by-nature" aria-label="Rhythm By Nature" style="left: 69.25%; top: 19.18%"><span class="sr-pad"></span><span class="sr-post"><span class="sr-tag"><span style="width: 7px; height: 7px; border-radius: 50%; background: #E0281E; display: inline-block; flex: 0 0 auto"></span><span class="sr-tagtext"><span>RHYTHM BY NATURE</span><span class="sr-sub">LABEL · CONTACT 03</span></span></span><span class="sr-stalk" style="height: 72px"></span></span></a>
-<a class="sr-island" tabindex="-1" aria-hidden="true" data-drop="sapu" href="/sapu" aria-label="SaPu" style="left: 73.50%; top: 58.55%"><span class="sr-pad"></span><span class="sr-post"><span class="sr-tag"><span style="width: 7px; height: 7px; border-radius: 50%; background: #E0281E; display: inline-block; flex: 0 0 auto"></span><span class="sr-tagtext"><span>SaPu</span><span class="sr-sub">CONTACT 01</span></span></span><span class="sr-stalk" style="height: 46px"></span></span></a>
-<a class="sr-island" tabindex="-1" aria-hidden="true" data-drop="mojo" href="/mojo" aria-label="MOJO" style="left: 28.97%; top: 76.92%"><span class="sr-pad"></span><span class="sr-post"><span class="sr-tag"><span style="width: 7px; height: 7px; border-radius: 50%; background: #E0281E; display: inline-block; flex: 0 0 auto"></span><span class="sr-tagtext"><span>MOJO</span><span class="sr-sub">CONTACT 02</span></span></span><span class="sr-stalk" style="height: 84px"></span></span></a>
+<a class="sr-island" tabindex="-1" aria-hidden="true" data-drop="rbn" href="/rhythm-by-nature" aria-label="Rhythm By Nature" style="left: 67.42%; top: 20.85%"><span class="sr-pad"></span><span class="sr-post"><span class="sr-tag"><span style="width: 7px; height: 7px; border-radius: 50%; background: #E0281E; display: inline-block; flex: 0 0 auto"></span><span class="sr-tagtext"><span>RHYTHM BY NATURE</span><span class="sr-sub">LABEL · CONTACT 03</span></span></span><span class="sr-stalk" style="height: 72px"></span></span></a>
+<a class="sr-island" tabindex="-1" aria-hidden="true" data-drop="sapu" href="/sapu" aria-label="SaPu" style="left: 75.67%; top: 57.22%"><span class="sr-pad"></span><span class="sr-post"><span class="sr-tag"><span style="width: 7px; height: 7px; border-radius: 50%; background: #E0281E; display: inline-block; flex: 0 0 auto"></span><span class="sr-tagtext"><span>SaPu</span><span class="sr-sub">CONTACT 01</span></span></span><span class="sr-stalk" style="height: 46px"></span></span></a>
+<a class="sr-island" tabindex="-1" aria-hidden="true" data-drop="mojo" href="/mojo" aria-label="MOJO" style="left: 30.47%; top: 78.92%"><span class="sr-pad"></span><span class="sr-post"><span class="sr-tag"><span style="width: 7px; height: 7px; border-radius: 50%; background: #E0281E; display: inline-block; flex: 0 0 auto"></span><span class="sr-tagtext"><span>MOJO</span><span class="sr-sub">CONTACT 02</span></span></span><span class="sr-stalk" style="height: 84px"></span></span></a>
 </div>
 <p class="sr-depth" style="margin: 0; text-align: center; font-size: 11px; letter-spacing: var(--ls-label); color: #8C8574">BELOW THE SURFACE</p>
 </div>
@@ -199,7 +216,7 @@ html.sr-flat .sr-tags{display:none}
 <div id="sr-drop" class="sr-drop"></div>
 <section style="width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: var(--sp-6)">
 <p class="sr-phone-only" style="margin: 0; font-size: 15px; line-height: 1.6; text-align: center; color: #B3AB97">Search mode. Lock on to a contact.</p>
-<p style="margin: 0; border-top: 1px solid #3A352C; padding-top: var(--sp-3); font-size: 13px; letter-spacing: var(--ls-label); text-align: center"><a href="mailto:booking@subradar-agency.com" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">BOOKING@SUBRADAR-AGENCY.COM</a></p>
+<div class="sr-book"><p class="sr-book-line">SEND A SIGNAL AND WE RETURN WITHIN 48 HOURS.</p><div class="sr-book-row"><a href="mailto:booking@subradar-agency.com" class="sr-book-mail">BOOKING@SUBRADAR-AGENCY.COM</a><button type="button" class="sr-d-copy" data-copy="booking@subradar-agency.com">COPY</button></div><p class="sr-book-note">Press kit and tech rider on request.</p></div>
 </section>
 </main>
 <footer style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--sp-2); width: 100%; max-width: 1040px; margin: 0 auto; box-sizing: border-box; padding: var(--sp-2) var(--sp-3); font-size: 11px; letter-spacing: var(--ls-label); color: #B3AB97">
@@ -236,17 +253,17 @@ const D = {
 sapu: { name: 'SaPu', kick: 'CONTACT 01 · LOCKED · BERLIN', href: '/sapu', img: '/assets/sapu.jpg', alt: 'SaPu behind the decks',
 line: 'DJ · PRODUCER · LABEL FOUNDER',
 p: ['Dutch-born, Berlin-based. SaPu is a vinyl DJ rooted in house music and UK tech house, known for his deep selections, timeless grooves and long, carefully crafted sets.', 'His sets unfold as journeys rather than moments, built from deep in the crates.'],
-facts: [['SOUND', 'House, deep house, tech house, tribal'], ['LABEL', 'Rhythm By Nature, founder'], ['UPCOMING', 'Long Vehicle · Jan 2027<br>Prozpektiva · Feb 2027<br>Oddysee · Apr 2027'], ['BOOKABLE FOR', 'Long sets, club nights, label showcases, record store sessions'], ['BOOKING', '<a href="mailto:booking@subradar-agency.com">booking@subradar-agency.com</a>']], next: 'mojo',
+facts: [['SOUND', 'House, deep house, tech house, tribal'], ['LABEL', 'Rhythm By Nature, founder'], ['PLAYED', 'Awakenings, Tresor, Hoppetosse, HÖR, Golden Gate<br><span class="sr-d-note">Dates in the Netherlands and Lithuania.</span>'], ['UPCOMING', 'Long Vehicle · Jan 2027<br>Prozpektiva · Feb 2027<br>Oddysee · Apr 2027'], ['BOOKABLE FOR', 'Long sets, club nights, label showcases, record store sessions']], next: 'mojo',
 links: 'SOUNDCLOUD · INSTAGRAM · RA', title: 'SaPu', play: { title: 'GOLDEN GATE, BERLIN', via: 'SOUNDCLOUD', kind: 'sc', url: 'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/sapu_dj/live-golden-gate-02-08-2026&color=%23f3e9c6&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true' } },
 mojo: { name: 'MOJO', kick: 'CONTACT 02 · LOCKED · BERLIN / COLOGNE', href: '/mojo', img: '/assets/mojo.jpg', alt: 'MOJO',
 line: 'VINYL ONLY SELECTOR',
 p: ['Former music journalist. Now curating at Seven Records.', 'Techno to trance, tribal to breakbeat, played as one story. His closings run long, ethereal and organic.'],
-facts: [['SOUND', 'Techno, progressive, trance, tribal, psy, house, breakbeats'], ['BOOKABLE FOR', 'Long vinyl sets, club nights, closings, record store sessions'], ['BOOKING', '<a href="mailto:booking@subradar-agency.com">booking@subradar-agency.com</a>']], next: 'rbn',
+facts: [['SOUND', 'Techno, progressive, trance, tribal, psy, house, breakbeats'], ['PLAYED', 'Tresor, research (Cologne), The Muddshow'], ['BOOKABLE FOR', 'Long vinyl sets, club nights, closings, record store sessions']], next: 'rbn',
 links: 'SOUNDCLOUD · INSTAGRAM · RA', title: 'MOJO', play: { title: 'THE MUDDSHOW', via: 'YOUTUBE', kind: 'yt', url: 'https://www.youtube-nocookie.com/embed/V8KMWvp0E3M?start=2344&autoplay=1&rel=0', still: '/assets/muddshow-mojo.jpg' } },
 rbn: { name: 'RHYTHM BY NATURE', kick: 'CONTACT 03 · LABEL · BERLIN', href: '/rhythm-by-nature', img: '/assets/hoppetosse.jpg', alt: 'Rhythm By Nature at Hoppetosse, Berlin',
 line: 'VINYL ONLY · BERLIN · SINCE 2023',
 p: ['Club records for deeper dancefloors.', 'An independent, vinyl only label, founded by SaPu in Berlin in 2023. Rooted in underground house and drawn to its deeper, hypnotic, groove-driven side, with the odd detour into tribal.'],
-facts: [['CATALOGUE', 'Terry Francis, Grant Dell, Nail, Tripmastaz, Snad, Tommy Vicari Jnr and SaPu'], ['FIRST RETURN', 'Hoppetosse, Berlin, 21.11.2026. Full house, until the last record.'], ['BOOKABLE FOR', 'Label showcases, hosted nights, festival stage takeovers, record store events'], ['BOOKING', '<a href="mailto:booking@subradar-agency.com">booking@subradar-agency.com</a>']], next: 'sapu',
+facts: [['CATALOGUE', 'Terry Francis, Grant Dell, Nail, Tripmastaz, Snad, Tommy Vicari Jnr and SaPu'], ['FIRST RETURN', 'Hoppetosse, Berlin, 21.11.2026. Full house, until the last record.'], ['BOOKABLE FOR', 'Label showcases, hosted nights, festival stage takeovers, record store events']], next: 'sapu',
 links: 'BANDCAMP · INSTAGRAM · DISCOGS', title: 'Rhythm By Nature', play: { title: 'TERRY FRANCIS · JUICE EP', via: 'BANDCAMP', kind: 'bc', url: 'https://bandcamp.com/EmbeddedPlayer/album=641864722/size=large/bgcol=060504/linkcol=f3e9c6/tracklist=false/artwork=small/transparent=true/' } },
 signals: { name: 'SIGNALS', diamond: true, kick: 'RADAR LOG · NEWEST FIRST', href: '/signals',
 log: [['21.11.2026', 'RETURN', 'Rhythm By Nature · Hoppetosse, Berlin', 'Full house, until the last record.'], ['11.2026', 'CONTACT', 'MOJO', 'On the radar. Berlin and Cologne.'], ['11.2026', 'TRANSMISSION', 'MOJO · The Muddshow', 'Live set, video.'], ['02.08.2026', 'TRANSMISSION', 'SaPu · Golden Gate, Berlin', 'Live recording.'], ['15.05.2026', 'RELEASE · RBN006', 'Terry Francis · Juice EP', 'Rhythm By Nature. 12", vinyl only.']],
@@ -259,7 +276,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const mark = (d) => d.diamond ? '<span style="width:7px;height:7px;border:1px solid #F3E9C6;transform:rotate(45deg);display:inline-block;flex:0 0 auto"></span>' : '<span style="width:7px;height:7px;border-radius:50%;background:#E0281E;display:inline-block;flex:0 0 auto"></span>';
 const body = (d) => {
 if (d.log) return '<div class="sr-d-log sr-di" style="--d:.25s">' + d.log.map((e) => '<div class="sr-d-entry"><p class="sr-d-line">' + e[0] + '</p><b>' + e[2] + '</b><span>' + e[1] + ' · ' + e[3] + '</span></div>').join('') + '</div>';
-return '<div class="sr-d-grid"><img class="sr-d-img sr-di" style="--d:.2s" src="' + d.img + '" alt="' + d.alt + '"><div class="sr-d-col"><p class="sr-d-line sr-di" style="--d:.3s">' + d.line + '</p>' + d.p.map((x, i) => '<p class="sr-d-p sr-di" style="--d:' + (.4 + i * .1) + 's">' + x + '</p>').join('') + '<dl class="sr-d-facts sr-di" style="--d:.6s">' + d.facts.map((f) => '<dt>' + f[0] + '</dt><dd>' + f[1] + '</dd>').join('') + '</dl><div class="sr-d-acts sr-di" style="--d:.7s"><a class="sr-d-req" href="' + reqHref(d) + '">REQUEST DATES</a><a class="sr-d-listen" href="' + d.href + '">FULL PROFILE →</a></div></div></div>' + playBlock(d);
+return '<div class="sr-d-grid"><img class="sr-d-img sr-di" style="--d:.2s" src="' + d.img + '" alt="' + d.alt + '"><div class="sr-d-col"><p class="sr-d-line sr-di" style="--d:.3s">' + d.line + '</p>' + d.p.map((x, i) => '<p class="sr-d-p sr-di" style="--d:' + (.4 + i * .1) + 's">' + x + '</p>').join('') + '<dl class="sr-d-facts sr-di" style="--d:.6s">' + d.facts.map((f) => '<dt>' + f[0] + '</dt><dd>' + f[1] + '</dd>').join('') + '</dl></div></div><div class="sr-d-cta sr-di" style="--d:.7s"><div class="sr-d-acts"><a class="sr-d-req" href="' + reqHref(d) + '">REQUEST DATES</a><button type="button" class="sr-d-copy" data-copy="booking@subradar-agency.com">COPY ADDRESS</button><a class="sr-d-listen" href="' + d.href + '">FULL PROFILE →</a></div><p class="sr-d-reply">Send a signal and we return within 48 hours. Press kit and tech rider on request.</p></div>' + playBlock(d);
 };
 const reqHref = (d) => 'mailto:booking@subradar-agency.com?subject=' + encodeURIComponent('Booking request: ' + d.title) + '&body=' + encodeURIComponent('Hi,\n\nArtist: ' + d.title + '\nDate(s):\nCity / venue:\nSet length:\nEvent link:\n\n');
 const playBlock = (d) => { const p = d.play; if (!p) return ''; return '<div class="sr-d-play sr-di" style="--d:.8s"><p class="sr-d-line">LISTEN · ' + p.title + '</p><button type="button" class="sr-d-tile" data-play="' + d.title + '" style="' + (p.still ? 'background-image:url(' + p.still + ')' : '') + '"><span class="sr-d-btn">▶</span><span class="sr-d-via">PLAYS VIA ' + p.via + ' · LOADS ON CLICK</span></button></div>'; };
@@ -353,8 +370,8 @@ if (vis > 0 || S.key || S.busy || raf) tagRaf = requestAnimationFrame(syncTags);
 };
 const startTags = () => { if (!tagRaf) tagRaf = requestAnimationFrame(syncTags); };
 kick(); setTimeout(kick, 300);
-const spinAnims = () => [...document.querySelectorAll('.sr-sweep, .sr-blip, .sr-label')].flatMap((n) => n.getAnimations ? n.getAnimations() : []);
-const orbitAnims = () => [...document.querySelectorAll('.sr-orbit')].flatMap((n) => n.getAnimations ? n.getAnimations() : []);
+const spinAnims = () => [...document.querySelectorAll('.sr-sweep, .sr-blip, .sr-label')].flatMap((n) => n.getAnimations ? n.getAnimations() : []).filter((a) => a.animationName);
+const orbitAnims = () => [...document.querySelectorAll('.sr-orbit')].flatMap((n) => n.getAnimations ? n.getAnimations() : []).filter((a) => a.animationName);
 const resume = () => {
 const all = spinAnims().concat(orbitAnims());
 all.forEach((a) => { if (a.__base == null) a.__base = a.playbackRate || 1; a.playbackRate = 0.0001; try { a.play(); } catch (e) {} });
@@ -381,7 +398,7 @@ const setHash = (key, replace) => { try { const url = location.pathname + locati
 const clearHash = () => { try { if (history.state && history.state.srDrop) { S.ignorePop = (S.ignorePop || 0) + 1; history.back(); } else if (location.hash) setHash(null, true); } catch (e) {} };
 const spinLock = async (isl, first, s0, target) => {
 const sweep = document.querySelector('.sr-sweep');
-const sa = sweep && sweep.getAnimations ? sweep.getAnimations()[0] : null;
+const sa = sweep && sweep.getAnimations ? sweep.getAnimations().find((a) => a.animationName === 'sr-spin') : null;
 const needScroll = Math.abs(s0 - target) > 40;
 const dur = Math.max(first ? (flat() ? 1000 : 1300) : 750, needScroll ? 1100 : 0);
 let delta = 0;
@@ -521,6 +538,10 @@ document.addEventListener('click', (e) => {
 const t = e.target; if (!t.closest) return;
 const c = t.closest('[data-drop-close]');
 if (c) { e.preventDefault(); close(false); return; }
+const cp = t.closest('[data-copy]');
+if (cp) { e.preventDefault(); const v = cp.dataset.copy; const done = () => { const o = cp.dataset.label || cp.textContent; cp.dataset.label = o; cp.textContent = 'COPIED ✓'; cp.classList.add('is-done'); clearTimeout(cp.__t); cp.__t = setTimeout(() => { cp.textContent = o; cp.classList.remove('is-done'); }, 2000); };
+const fb = () => { const ta = document.createElement('textarea'); ta.value = v; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (x) {} ta.remove(); done(); };
+if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(done, fb); else fb(); return; }
 const pl = t.closest('[data-play]');
 if (pl) { e.preventDefault(); const d = Object.values(D).find((x) => x.title === pl.dataset.play); if (d && d.play) { const f = document.createElement('iframe'); f.className = 'sr-d-frame'; f.src = d.play.url; f.title = d.play.title; f.allow = 'autoplay; encrypted-media; fullscreen'; f.setAttribute('allowfullscreen', ''); f.style.height = d.play.kind === 'yt' ? 'auto' : (d.play.kind === 'sc' ? '300px' : '120px'); if (d.play.kind === 'yt') f.style.aspectRatio = '16 / 9'; pl.replaceWith(f); } return; }
 const nx = t.closest('[data-drop-next]');
